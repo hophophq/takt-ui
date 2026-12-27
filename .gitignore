@@ -1,0 +1,14 @@
+node_modules/
+dist/
+site/
+*.tgz
+.DS_Store
+artifacts/
+.cache/
+.env
+.env.*
+!.env.example
+.vercel/
+coverage/
+*.log
+.claude/

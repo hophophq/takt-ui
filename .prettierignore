@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+packages/takt/ai/
+**/assets/
+.claude/
+**/dist/
+artifacts/
+**/mark.json
+
+skills/takt-design/references/components.md

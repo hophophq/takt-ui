@@ -1,0 +1,27 @@
+{
+  "name": "takt-ui-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.19.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "pnpm --filter @hophop-ai/takt build",
+    "test": "pnpm --filter @hophop-ai/takt test && node --test ci/consumer.test.mjs",
+    "takt": "node ci/takt.mjs",
+    "registry": "node ci/registry.mjs",
+    "check": "prettier --check . && pnpm test && node ci/registry.mjs --check && node ci/check.mjs",
+    "pack:check": "node ci/pack.mjs",
+    "test:browser": "node ci/consumer-browser.mjs",
+    "changeset": "pnpm dlx @changesets/cli@2.29.7",
+    "version-packages": "pnpm changeset version && pnpm install --lockfile-only && pnpm registry",
+    "format": "prettier --write .",
+    "icons": "node ci/icons.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1",
+    "prettier": "3.8.3",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}
