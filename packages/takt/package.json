@@ -1,6 +1,6 @@
 {
   "name": "@hophop-ai/takt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Takt UI components, icons and design tokens for React 19",
   "private": false,
   "license": "MIT",
