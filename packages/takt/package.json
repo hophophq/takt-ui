@@ -1,0 +1,94 @@
+{
+  "name": "@hophop-ai/takt",
+  "version": "0.1.0",
+  "description": "Takt UI components, icons and design tokens for React 19",
+  "private": false,
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "ai"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles-no-fonts.css": "./dist/styles-no-fonts.css",
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./specialized": {
+      "types": "./dist/specialized.d.ts",
+      "import": "./dist/specialized.js"
+    },
+    "./blocks": {
+      "types": "./dist/blocks.d.ts",
+      "import": "./dist/blocks.js"
+    },
+    "./layouts": {
+      "types": "./dist/layouts.d.ts",
+      "import": "./dist/layouts.js"
+    },
+    "./examples": {
+      "types": "./dist/examples.d.ts",
+      "import": "./dist/examples.js"
+    },
+    "./catalogue": {
+      "types": "./dist/catalogue.d.ts",
+      "import": "./dist/catalogue.js"
+    },
+    "./registry.json": "./ai/component-registry.json",
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "browser": {
+    "./dist/components/IconArtwork.js": "./dist/components/IconBrowser.js"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && node build.mjs",
+    "test": "pnpm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hophophq/takt-ui.git",
+    "directory": "packages/takt"
+  },
+  "dependencies": {
+    "@radix-ui/react-context-menu": "2.2.16",
+    "@radix-ui/react-dialog": "1.1.15",
+    "@radix-ui/react-dropdown-menu": "2.1.16",
+    "@radix-ui/react-hover-card": "1.1.15",
+    "@radix-ui/react-popover": "1.1.15",
+    "@radix-ui/react-tabs": "1.1.13",
+    "@radix-ui/react-toast": "1.2.15",
+    "@radix-ui/react-tooltip": "1.2.8",
+    "jsbarcode": "3.12.1",
+    "react-markdown": "10.1.0"
+  },
+  "homepage": "https://www.takt-ui.dev/",
+  "bugs": {
+    "url": "https://github.com/hophophq/takt-ui/issues"
+  }
+}

@@ -1,0 +1,40 @@
+name: Publish Takt
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: takt-npm
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.repository.private == false && startsWith(github.ref, 'refs/tags/v') && vars.TAKT_NPM == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git merge-base --is-ancestor HEAD origin/main
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm pack:check
+      - id: release
+        run: node ci/release-check.mjs
+      - name: Publish reviewed version with npm trusted publishing
+        env:
+          TARBALL: ${{ steps.release.outputs.tarball }}
+          CHANNEL: ${{ steps.release.outputs.tag }}
+        run: npm publish "$TARBALL" --provenance --access public --tag "$CHANNEL" --ignore-scripts
