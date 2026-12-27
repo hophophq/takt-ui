@@ -6,16 +6,13 @@ React 19 components, icons and design tokens for field service and operations so
 
 ## Use Takt UI
 
-To try the first version before it reaches npm, build the package with Node 24 and pnpm 10.19.0.
+Install the package in a React 19 app.
 
 ```sh
-git clone https://github.com/hophophq/takt-ui.git
-cd takt-ui
-pnpm install --frozen-lockfile
-pnpm --dir packages/takt pack --out ../../takt.tgz
+npm install @hophop-ai/takt
 ```
 
-From your React app, run `npm install ../takt-ui/takt.tgz` with the path to the archive. Load the stylesheet once and wrap the components in a Takt scope.
+Load the stylesheet once and wrap the components in a Takt scope. Use `@hophop-ai/takt/styles-no-fonts.css` if your app supplies its own font.
 
 ```tsx
 import { Button } from "@hophop-ai/takt";

@@ -262,6 +262,12 @@ export function SuggestionList({
   );
 }
 
+function clockTime(hours: number) {
+  const minutes = Math.round(hours * 60);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
+}
+
 export interface DayStripProps {
   events: readonly { id: string; start: number; end: number; title: string }[];
   start?: number;
@@ -277,18 +283,46 @@ export function DayStrip({
   compact = false,
 }: DayStripProps) {
   const span = end - start;
-  if (span <= 0) return null;
+  if (!Number.isFinite(span) || span <= 0) return null;
+  const row = compact ? 26 : 42;
+  // Place visible intervals in time order. Adjacent events can share a row.
+  const ends: number[] = [];
+  const visible = events
+    .filter(
+      (e) =>
+        Number.isFinite(e.start) &&
+        Number.isFinite(e.end) &&
+        e.start < e.end &&
+        e.start < end &&
+        e.end > start,
+    )
+    .sort((a, b) => a.start - b.start)
+    .map((event) => {
+      const free = ends.findIndex((until) => until <= event.start);
+      const lane = free === -1 ? ends.length : free;
+      ends[lane] = event.end;
+      return { event, lane };
+    });
   return (
-    <div className="tk-strip" style={{ height: compact ? 26 : 42 }}>
-      {events.map((e) => {
+    <div
+      className="tk-strip"
+      style={{
+        height: row * Math.max(1, ends.length),
+        backgroundSize: 100 / span + "% 100%",
+      }}
+    >
+      {visible.map(({ event: e, lane }) => {
         const left = Math.max(start, e.start),
           right = Math.min(end, e.end);
-        if (left >= right) return null;
+        const inset = compact ? 1 : 2;
         const style = {
+          top: lane * row + inset,
+          height: row - inset * 2,
           left: (100 * (left - start)) / span + "%",
           width: (100 * (right - left)) / span + "%",
         };
-        const label = e.title + " " + e.start + "–" + e.end;
+        const label =
+          e.title + " " + clockTime(e.start) + "–" + clockTime(e.end);
         return onSelect ? (
           <button
             key={e.id}
@@ -334,11 +368,12 @@ export function ResourceTimeline({
   onAssign,
   compact = false,
 }: ResourceTimelineProps) {
+  if (!Number.isFinite(end - start) || end <= start) return null;
   return (
     <div className="tk-slab">
       <div className="tk-between">
-        <b>{start}:00</b>
-        {end}:00
+        <b>{clockTime(start)}</b>
+        <span>{clockTime(end)}</span>
       </div>
       {resources.map((r) => {
         const list = events.filter((e) => e.resourceId === r.id);
@@ -348,7 +383,13 @@ export function ResourceTimeline({
               {r.label}
               {onAssign && list.length > 0 && (
                 <Menu>
-                  <Menu.Trigger>Move</Menu.Trigger>
+                  <Menu.Trigger
+                    render={
+                      <Button aria-label={"Move job from " + r.label}>
+                        Move
+                      </Button>
+                    }
+                  />
                   <Menu.Content>
                     {list.map((e) => (
                       <MenuSub key={e.id} label={e.title}>

@@ -2,7 +2,11 @@
 
 React 19 component library for field service and operations software. MIT licensed.
 
-See the [installation guide](https://www.takt-ui.dev/installation/) for the current package and local build instructions.
+```sh
+npm install @hophop-ai/takt
+```
+
+Import the [stylesheet](#fonts) once at your app root and wrap your components in `<div className="takt">`. The [installation guide](https://www.takt-ui.dev/installation/) covers setup in a React 19 project.
 
 Use the root import for the complete library. Section imports expose the same functions, types and styling. Choose `/core` for general controls, `/specialized` for tools such as charts and editors, `/blocks` for workflow compositions, `/layouts` for page structures and `/examples` for complete demonstrations.
 
@@ -48,6 +52,14 @@ Use `Button` for labelled actions such as `<Button icon="sparkles">Ask</Button>`
 Use `FileList layout="grid"` or `ResourceTimeline compact` to switch an existing view between layouts. `FileGrid` and `ResourceGantt` fix those options. `BrandIcon` accepts a subset of `Icon` props. `CallControl` and `CheckAnswerControl` adapt icon actions and segmented choices to call and inspection state. Existing imports remain valid.
 
 Use `FieldSet` for a shared legend and description. Set `disabled` to disable the controls together. Set `columns` to 1 or 2 for the section layout. `FormSection` supplies the same layout with a `title` and defaults to one column.
+
+## Scheduling jobs
+
+[ResourceTimeline](https://www.takt-ui.dev/components/resource-timeline/) and DayStrip show a single day. Supply decimal hours in the same local time zone for the range and each job. For example, 8.5 is 08:30 and 9.25 is 09:15. Use unique IDs and an end after the start. Split overnight work at midnight.
+
+The timeline clips jobs at the visible boundaries and keeps their full time range in the accessible name. Simultaneous jobs get separate lanes. Jobs that meet at the same time share a lane. Lanes are 42px tall, or 26px with `compact` or ResourceGantt.
+
+Pass `onSelect` to make each job a button. Use Tab to reach it, then Enter or Space to select it. With `onAssign`, open the crew’s Move menu, choose the job and destination with the arrow keys, and press Enter. Escape closes the menu. Your app checks conflicts, saves the new assignment and supplies updated events. Keep the original assignment on failure and explain how to retry.
 
 ## Fonts
 

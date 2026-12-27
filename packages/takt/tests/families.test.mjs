@@ -15,6 +15,7 @@ import {
   CheckAnswerControl,
   Checklist,
   CostBreakdown,
+  DayStrip,
   EventLog,
   FieldSet,
   FileGrid,
@@ -32,6 +33,35 @@ import {
   Timeline,
 } from "@hophop-ai/takt";
 const noop = () => {};
+
+test("day strips clip visits, reuse lanes and keep full clock labels", () => {
+  const events = Object.freeze([
+    { id: "late", title: "Late", start: 17, end: 18 },
+    { id: "b", title: "Visit", start: 9.25, end: 11 },
+    { id: "a", title: "Early", start: 8, end: 10 },
+    { id: "c", title: "Adjacent", start: 10, end: 11 },
+    { id: "d", title: "Outside", start: 7, end: 8.5 },
+    { id: "e", title: "Invalid", start: NaN, end: 10 },
+    { id: "f", title: "Empty", start: 10, end: 10 },
+  ]);
+  for (const compact of [true, false]) {
+    const markup = render(
+      h(DayStrip, { events, compact, start: 8.5, end: 17.5 }),
+    );
+    assert.match(
+      markup,
+      /Early 08:00–10:00.*Visit 09:15–11:00.*Adjacent 10:00–11:00.*Late 17:00–18:00/,
+    );
+    assert.doesNotMatch(markup, /Outside|Invalid|Empty/);
+    assert.ok(markup.includes("height:" + (compact ? 52 : 84) + "px"));
+    assert.equal(markup.split(compact ? "top:1px" : "top:2px").length - 1, 3);
+    assert.match(markup, /left:0%/);
+    assert.match(markup, /width:5\.55/);
+  }
+  assert.equal(render(h(DayStrip, { events, start: 8, end: 8 })), "");
+  assert.equal(render(h(DayStrip, { events, start: NaN })), "");
+  assert.match(render(h(DayStrip, { events: [] })), /height:42px/);
+});
 
 test("timeline badges count only the events in their own period", () => {
   const now = new Date(2027, 1, 3, 10);

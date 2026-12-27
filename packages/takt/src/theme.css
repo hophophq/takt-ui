@@ -5027,9 +5027,8 @@
   max-width: 100%;
 }
 .takt .tk-strip {
-  background:
-    repeating-linear-gradient(90deg, var(--tk-line) 0 1px, transparent 1px 10%),
-    var(--tk-fill);
+  background-color: var(--tk-fill);
+  background-image: linear-gradient(90deg, var(--tk-line) 1px, transparent 1px);
   position: relative;
   min-width: 9rem;
   width: 100%;
@@ -5037,16 +5036,16 @@
 }
 .takt .tk-strip > * {
   position: absolute;
-  inset-block: 2px;
   background: var(--tk-accent-soft);
-  color: var(--tk-accent);
+  color: var(--tk-link);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   border: 0;
-  border-left: 3px solid var(--tk-accent);
+  box-shadow: inset 3px 0 var(--tk-accent);
   border-radius: 4px;
-  padding-inline: 5px;
+  padding: 0;
+  text-indent: 8px;
   font: 500 12px var(--tk-font-family);
   align-content: center;
 }

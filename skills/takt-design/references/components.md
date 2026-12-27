@@ -1107,11 +1107,11 @@ Blocks / Scheduling / Block
 
 Specialized components / Scheduling / ResourceTimeline / Companion
 
-- `events` (required) — `readonly { id: string; start: number; end: number; title: string }[]` — Events shown inside the selected range.
-- `start` — `number` (default `8`) — Beginning of the visible time span.
-- `end` — `number` (default `18`) — End of the visible time span.
+- `events` (required) — `readonly { id: string; start: number; end: number; title: string }[]` — Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.
+- `start` — `number` (default `8`) — Start of the visible day in decimal hours, e.g. 8.5 for 08:30.
+- `end` — `number` (default `18`) — End of the visible day in decimal hours, e.g. 8.5 for 08:30.
 - `onSelect` — `(id: string) => void` — Called when an item is selected.
-- `compact` — `boolean` (default `false`) — Override header spacing.
+- `compact` — `boolean` (default `false`) — Use 26px lanes instead of 42px. Overlapping events use separate lanes.
 
 ## DescriptionList
 
@@ -2440,10 +2440,10 @@ Core components / Layout / Core
 Specialized components / Scheduling / ResourceTimeline / Recipe
 
 - `onSelect` — `(id: string) => void` — Called when an item is selected.
-- `end` — `number` (default `18`) — End of the visible time span.
+- `end` — `number` (default `18`) — End of the visible day in decimal hours, e.g. 8.5 for 08:30.
 - `resources` (required) — `readonly { id: string; label: string }[]` — People or equipment in row order.
-- `events` (required) — `readonly { id: string; resourceId: string; start: number; end: number; title: string; }[]` — Events shown inside the selected range.
-- `start` — `number` (default `8`) — Beginning of the visible time span.
+- `events` (required) — `readonly { id: string; resourceId: string; start: number; end: number; title: string; }[]` — Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.
+- `start` — `number` (default `8`) — Start of the visible day in decimal hours, e.g. 8.5 for 08:30.
 - `onAssign` — `(id: string, resource: string) => void` — Request a move to a new resource.
 
 ## ResourceTimeline
@@ -2453,12 +2453,12 @@ Specialized components / Scheduling / Specialist
 Includes [DayStrip](#daystrip), [ResourceGantt](#resourcegantt).
 
 - `resources` (required) — `readonly { id: string; label: string }[]` — People or equipment in row order.
-- `events` (required) — `readonly { id: string; resourceId: string; start: number; end: number; title: string; }[]` — Events shown inside the selected range.
-- `start` — `number` (default `8`) — Beginning of the visible time span.
-- `end` — `number` (default `18`) — End of the visible time span.
+- `events` (required) — `readonly { id: string; resourceId: string; start: number; end: number; title: string; }[]` — Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.
+- `start` — `number` (default `8`) — Start of the visible day in decimal hours, e.g. 8.5 for 08:30.
+- `end` — `number` (default `18`) — End of the visible day in decimal hours, e.g. 8.5 for 08:30.
 - `onSelect` — `(id: string) => void` — Called when an item is selected.
 - `onAssign` — `(id: string, resource: string) => void` — Request a move to a new resource.
-- `compact` — `boolean` (default `false`) — Override header spacing.
+- `compact` — `boolean` (default `false`) — Use 26px lanes instead of 42px. Overlapping events use separate lanes.
 
 ## ResultBadge
 

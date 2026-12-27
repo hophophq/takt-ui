@@ -13,7 +13,7 @@ const { outputFiles } = await build({
     loader: "tsx",
     contents: `
     import {createRoot} from "react-dom/client";
-    import {Button,Icon,Input,InlineEdit,QuantityInput,Select} from "@hophop-ai/takt";
+    import {Button,Icon,Input,InlineEdit,QuantityInput,ResourceTimeline,Select} from "@hophop-ai/takt";
     import "@hophop-ai/takt/styles.css";
     const root=createRoot(document.getElementById("root"));
     window.draw = (names=[]) => root.render(<>
@@ -24,6 +24,12 @@ const { outputFiles } = await build({
       <div id="icons">{names.map((name,i)=><Icon key={i} name={name} label={name}/>)}</div>
     </>);
     window.names=Icon.names;
+    window.drawSchedule = (compact) => root.render(<ResourceTimeline
+      resources={[{id:"a",label:"Team A"},{id:"b",label:"Team B"}]}
+      events={["Survey","Repair"].map(title=>({id:title,title,resourceId:"a",start:9,end:11}))}
+      start={8.5} end={17.5} compact={compact}
+      onSelect={id=>window.selected=id}
+      onAssign={(id,team)=>window.assignment=[id,team]} />);
     window.drawPicker = () => root.render(<form>
       <Select label="Crew" name="crew" required>
         <option value="a">A</option>
@@ -230,6 +236,42 @@ try {
   await page.getByRole("option", { name: "cm" }).click();
   assert.equal(await page.evaluate(() => window.unit), "cm");
   assert.equal(await page.locator("select:visible").count(), 0);
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate(
+        ({ width, theme }) => {
+          document.getElementById("root").dataset.scheme = theme;
+          window.drawSchedule(width === 375);
+        },
+        { width, theme },
+      );
+      await page.getByText("08:30", { exact: true }).waitFor();
+      await page.getByText("17:30", { exact: true }).waitFor();
+      const survey = picker("Survey 09:00–11:00");
+      const repair = picker("Repair 09:00–11:00");
+      const box = await survey.boundingBox();
+      assert((await repair.boundingBox()).y >= box.y + box.height);
+      await survey.click();
+      assert.equal(await page.evaluate(() => window.selected), "Survey");
+      await page.keyboard.press("Tab");
+      assert(await repair.evaluate((el) => el === document.activeElement));
+      await page.keyboard.press("Enter");
+      assert.equal(await page.evaluate(() => window.selected), "Repair");
+      await repair.click();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        width,
+      );
+    }
+  }
+  await picker("Move job from Team A").press("Enter");
+  await page.getByRole("menuitem", { name: "Survey" }).press("ArrowRight");
+  await page.getByRole("menuitem", { name: "Team B" }).press("Enter");
+  assert.deepEqual(await page.evaluate(() => window.assignment), [
+    "Survey",
+    "b",
+  ]);
   assert.deepEqual(errors, []);
   console.log(
     "Verified split icon loading, all drawings, " +

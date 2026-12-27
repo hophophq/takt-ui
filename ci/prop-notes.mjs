@@ -408,6 +408,17 @@ const notes = {
   "Input.variant": "Choose plain for an unframed input inside a custom field.",
 };
 export function describe(component, prop) {
+  if (["DayStrip", "ResourceTimeline", "ResourceGantt"].includes(component)) {
+    if (prop === "compact")
+      return "Use 26px lanes instead of 42px. Overlapping events use separate lanes.";
+    if (prop === "start" || prop === "end")
+      return (
+        (prop === "start" ? "Start" : "End") +
+        " of the visible day in decimal hours, e.g. 8.5 for 08:30."
+      );
+    if (prop === "events")
+      return "Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.";
+  }
   const value = notes[component + "." + prop] ?? notes[prop];
   if (!value)
     throw Error("Describe " + component + "." + prop + " in ci/prop-notes.mjs");

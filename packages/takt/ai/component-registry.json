@@ -4452,20 +4452,20 @@
       "props": [
         {
           "name": "events",
-          "description": "Events shown inside the selected range.",
+          "description": "Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.",
           "required": true,
           "type": "readonly { id: string; start: number; end: number; title: string }[]"
         },
         {
           "name": "start",
-          "description": "Beginning of the visible time span.",
+          "description": "Start of the visible day in decimal hours, e.g. 8.5 for 08:30.",
           "defaultValue": "8",
           "required": false,
           "type": "number"
         },
         {
           "name": "end",
-          "description": "End of the visible time span.",
+          "description": "End of the visible day in decimal hours, e.g. 8.5 for 08:30.",
           "defaultValue": "18",
           "required": false,
           "type": "number"
@@ -4478,7 +4478,7 @@
         },
         {
           "name": "compact",
-          "description": "Override header spacing.",
+          "description": "Use 26px lanes instead of 42px. Overlapping events use separate lanes.",
           "defaultValue": "false",
           "required": false,
           "type": "boolean"
@@ -10669,7 +10669,7 @@
         },
         {
           "name": "end",
-          "description": "End of the visible time span.",
+          "description": "End of the visible day in decimal hours, e.g. 8.5 for 08:30.",
           "defaultValue": "18",
           "required": false,
           "type": "number"
@@ -10682,13 +10682,13 @@
         },
         {
           "name": "events",
-          "description": "Events shown inside the selected range.",
+          "description": "Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.",
           "required": true,
           "type": "readonly { id: string; resourceId: string; start: number; end: number; title: string; }[]"
         },
         {
           "name": "start",
-          "description": "Beginning of the visible time span.",
+          "description": "Start of the visible day in decimal hours, e.g. 8.5 for 08:30.",
           "defaultValue": "8",
           "required": false,
           "type": "number"
@@ -10725,20 +10725,20 @@
         },
         {
           "name": "events",
-          "description": "Events shown inside the selected range.",
+          "description": "Use decimal hours for start and end. Events are clipped to the visible range. Adjacent events can share a lane.",
           "required": true,
           "type": "readonly { id: string; resourceId: string; start: number; end: number; title: string; }[]"
         },
         {
           "name": "start",
-          "description": "Beginning of the visible time span.",
+          "description": "Start of the visible day in decimal hours, e.g. 8.5 for 08:30.",
           "defaultValue": "8",
           "required": false,
           "type": "number"
         },
         {
           "name": "end",
-          "description": "End of the visible time span.",
+          "description": "End of the visible day in decimal hours, e.g. 8.5 for 08:30.",
           "defaultValue": "18",
           "required": false,
           "type": "number"
@@ -10757,7 +10757,7 @@
         },
         {
           "name": "compact",
-          "description": "Override header spacing.",
+          "description": "Use 26px lanes instead of 42px. Overlapping events use separate lanes.",
           "defaultValue": "false",
           "required": false,
           "type": "boolean"
